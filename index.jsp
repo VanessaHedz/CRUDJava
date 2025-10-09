@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -11,9 +11,19 @@
 </head>
 <body>
     <div class="container">
-        <div class="row">
-            <h1></h1>
-        </div>
+        <h2>Ejemplo de <c:out value="&lt;c:forEach&gt;" /></h2>
+
+        <%
+            // Creamos una lista simple en Java y la colocamos en el alcance request
+            java.util.List<String> nombres = java.util.Arrays.asList("Ana", "Luis", "María", "Carlos");
+            request.setAttribute("nombres", nombres);
+        %>
+
+        <ul>
+            <c:forEach var="nombre" items="${nombres}">
+                <li><c:out value="${nombre}" /></li>
+            </c:forEach>
+        </ul>
     </div>
 
     <script src="js/jquery-3.7.1.min.js"></script>
