@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <%@ page import="java.util.*" %>
-<%@ page import="Models.*" %>
+<%@ page import="Models.Pelicula" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -13,23 +13,48 @@
 </head>
 <body>
     <%
-        System.out.println("Peliculas: " + request.getAttribute("peliculas"));          
+        List<Pelicula> peliculas = (List<Pelicula>) request.getAttribute("peliculas");
+
+        System.out.println("Peliculas: " + peliculas);          
         System.out.println("Numeros: " + request.getAttribute("numeros"));          
     %>
 
     <div style="margin-top:30px;" class="container">
     
-    <div class="row">
-        <h1>BIENVENIDO AL CRUD DE PELÍCULAS EN JAVA</h1>
-    </div>
+        <div class="row">
+            <h1>BIENVENIDO AL CRUD DE PELÍCULAS EN JAVA</h1>
+        </div>
 
-    <div class="row">
-        
-    </div>
+        <div class="row">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Título</th>
+                        <th>Año</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                
+                <thbody>
 
+                    <c:forEach var="pelicula" items="${peliculas}" varStatus="status">
+                        <tr>
+                            <td> ${status.index + 1} </td>
+                            <td> ${pelicula.titulo} </td>
+                            <td> ${pelicula.anio} </td>
+                            <td> <button>1</button>
+                                 <button>2</button>
+                                 <button>3</button> </td>
+                        </tr>
+                    </c:forEach>
+                
+                </thbody>
 
+                
 
-
+            </table>
+        </div>
 
     </div>
 
