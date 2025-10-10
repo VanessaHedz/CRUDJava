@@ -34,27 +34,42 @@ public class PeliculaDAO {
     public List<Pelicula> read(){
         List<Pelicula> peliculas = new ArrayList<>();
 
-        try(Connection conn = DriverManager.getConnection(url, username, password)){
-            Statement statement = conn.createStatement();
-            ResultSet rs = statement.executeQuery("SELECT * FROM catalogo");
+        try{
+            Class.forName("com.mysql.cj.jdbc.Driver");
 
-            while (rs.next()) {
-                Pelicula pelicula = new Pelicula();
-                pelicula.setId(rs.getInt("id"));
-                pelicula.setTitulo(rs.getString("titulo"));
-                pelicula.setTipo(rs.getString("tipo"));
-                pelicula.setGenero(rs.getString("genero"));
-                pelicula.setAnio(rs.getInt("anio"));
-                pelicula.setPlataforma(rs.getString("plataforma"));
+            try(Connection conn = DriverManager.getConnection(url, username, password)){
+                Statement statement = conn.createStatement();
+                ResultSet rs = statement.executeQuery("SELECT * FROM catalogo");
 
-                peliculas.add(pelicula);
-            }
+                while (rs.next()) {
+                    Pelicula pelicula = new Pelicula();
+                    pelicula.setId(rs.getInt("id"));
+                    pelicula.setTitulo(rs.getString("titulo"));
+                    
+                    System.out.println("Título: " + rs.getString("titulo") );
+                    
+                    pelicula.setTipo(rs.getString("tipo"));
+                    pelicula.setGenero(rs.getString("genero"));
+                    pelicula.setAnio(rs.getInt("anio"));
+                    pelicula.setPlataforma(rs.getString("plataforma"));
 
-            return peliculas;
+                    peliculas.add(pelicula);
+                }
+
+                return peliculas;
 
         }catch(SQLException e){
-            throw new IllegalStateException("Error al leer las películas.");
+            e.printStackTrace();
+            throw new IllegalStateException("Error al leer las películas.", e);
         }
+
+
+
+        }catch(ClassNotFoundException e){
+            e.printStackTrace();
+            throw new IllegalStateException("No se pudo cargar el driver de MySQL.", e);
+        }
+
     }
 
     //Update
