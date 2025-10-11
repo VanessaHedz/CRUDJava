@@ -11,6 +11,37 @@ public class PeliculaDAO {
     private String username = "root";
     private String password = "";
 
+    public PeliculaDAO(){
+        try{
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        }catch(ClassNotFoundException e){
+            throw new RuntimeException();
+        }
+    }
+
+    public Pelicula readMovie(Integer id){
+        Pelicula pelicula = new Pelicula();
+
+        try(Connection conn = DriverManager.getConnection(url, username, password)){
+            PreparedStatement statement = conn.prepareStatement("SELECT * FROM catalogo WHERE id = ?");
+            statement.setInt(1, id);
+            ResultSet rs = statement.executeQuery();
+            while(rs.next()){
+                pelicula.setTitulo(rs.getString("titulo"));
+                pelicula.setTipo(rs.getString("tipo"));
+                pelicula.setGenero(rs.getString("genero"));
+                pelicula.setAnio(rs.getInt("anio"));
+                pelicula.setPlataforma(rs.getString("plataforma"));
+            }
+
+            return pelicula;
+            
+        }catch(SQLException e){
+            e.printStackTrace();
+            return null;
+        }
+    }    
+
     //Create
     public void create(Pelicula pelicula){
         try(Connection conn = DriverManager.getConnection(url, username, password)){
@@ -33,41 +64,28 @@ public class PeliculaDAO {
     //Read
     public List<Pelicula> read(){
         List<Pelicula> peliculas = new ArrayList<>();
+        
+        try(Connection conn = DriverManager.getConnection(url, username, password)){
+            Statement statement = conn.createStatement();
+            ResultSet rs = statement.executeQuery("SELECT * FROM catalogo");
 
-        try{
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            while (rs.next()) {
+                Pelicula pelicula = new Pelicula();
+                pelicula.setId(rs.getInt("id"));
+                pelicula.setTitulo(rs.getString("titulo"));
+                pelicula.setTipo(rs.getString("tipo"));
+                pelicula.setGenero(rs.getString("genero"));
+                pelicula.setAnio(rs.getInt("anio"));
+                pelicula.setPlataforma(rs.getString("plataforma"));
 
-            try(Connection conn = DriverManager.getConnection(url, username, password)){
-                Statement statement = conn.createStatement();
-                ResultSet rs = statement.executeQuery("SELECT * FROM catalogo");
+                peliculas.add(pelicula);
+            }
 
-                while (rs.next()) {
-                    Pelicula pelicula = new Pelicula();
-                    pelicula.setId(rs.getInt("id"));
-                    pelicula.setTitulo(rs.getString("titulo"));
-                    
-                    System.out.println("Título: " + rs.getString("titulo") );
-                    
-                    pelicula.setTipo(rs.getString("tipo"));
-                    pelicula.setGenero(rs.getString("genero"));
-                    pelicula.setAnio(rs.getInt("anio"));
-                    pelicula.setPlataforma(rs.getString("plataforma"));
-
-                    peliculas.add(pelicula);
-                }
-
-                return peliculas;
+            return peliculas;
 
         }catch(SQLException e){
             e.printStackTrace();
             throw new IllegalStateException("Error al leer las películas.", e);
-        }
-
-
-
-        }catch(ClassNotFoundException e){
-            e.printStackTrace();
-            throw new IllegalStateException("No se pudo cargar el driver de MySQL.", e);
         }
 
     }

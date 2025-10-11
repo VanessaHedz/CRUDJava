@@ -16,7 +16,6 @@
         List<Pelicula> peliculas = (List<Pelicula>) request.getAttribute("peliculas");
 
         System.out.println("Peliculas: " + peliculas);          
-        System.out.println("Numeros: " + request.getAttribute("numeros"));          
     %>
 
     <div style="margin-top:30px;" class="container">
@@ -26,7 +25,7 @@
         </div>
 
         <div class="row">
-            <table class="table">
+            <table class="table text-center">
                 <thead>
                     <tr>
                         <th>No.</th>
@@ -43,9 +42,11 @@
                             <td> ${status.index + 1} </td>
                             <td> ${pelicula.titulo} </td>
                             <td> ${pelicula.anio} </td>
-                            <td> <button>1</button>
-                                 <button>2</button>
-                                 <button>3</button> </td>
+                            <td>
+                                <button class="btn btn-success btnAction" data-id=${pelicula.id} data-action="read"><i class="fa-solid fa-eye"></i></button> 
+                                <button class="btn btn-primary btnAction" data-id=${pelicula.id} data-action="edit"><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn btn-danger btnAction" data-id=${pelicula.id} data-action="delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
                         </tr>
                     </c:forEach>
                 
@@ -58,8 +59,12 @@
 
     </div>
 
+    
+    <%@ include file="modals.jsp" %>
     <script src="js/jquery-3.7.1.min.js"></script>
-    <script src="js/script.js"></script>    
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>    
+    <script src="https://kit.fontawesome.com/1ba023f67a.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
 </html>
