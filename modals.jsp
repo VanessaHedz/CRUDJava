@@ -13,7 +13,7 @@
                 <div class="input-group-prepend">
                     <span style="width: 100px;" class="input-group-text">T&iacute;tulo</span>
                 </div>
-                <input type="text" id="iTitulo" class="form-control" placeholder="T&iacute;tulo" >
+                <input type="text" id="iTitulo" name="titulo" class="form-control" placeholder="T&iacute;tulo" >
             </div>
 
             <!-- Formato -->
@@ -21,7 +21,7 @@
                 <div class="input-group-prepend">
                     <span style="width: 100px;" class="input-group-text">Formato</span>
                 </div>
-                <input type="text" id="iFormato" class="form-control" placeholder="Formato" >
+                <input type="text" id="iFormato" name="formato" class="form-control" placeholder="Formato" >
             </div>
 
             <!-- Género -->
@@ -29,7 +29,7 @@
                 <div class="input-group-prepend">
                     <span style="width: 100px;" class="input-group-text">G&eacute;nero</span>
                 </div>
-                <input type="text" id="iGenero" class="form-control" placeholder="G&eacute;nero" >
+                <input type="text" id="iGenero" name="genero" class="form-control" placeholder="G&eacute;nero" >
             </div>
 
             <!-- Año -->
@@ -37,7 +37,7 @@
                 <div class="input-group-prepend">
                     <span style="width: 100px;" class="input-group-text">A&ntilde;o</span>
                 </div>
-                <input type="text" id="iYear" class="form-control" placeholder="A&ntilde;o" >
+                <input type="text" id="iYear" name="anio" class="form-control" placeholder="A&ntilde;o" >
             </div>
 
             <!-- Plataforma -->
@@ -45,13 +45,13 @@
                 <div class="input-group-prepend">
                     <span style="width: 100px;" class="input-group-text">Plataforma</span>
                 </div>
-                <input type="text" id="iPlataforma" class="form-control" placeholder="Plataforma" >
+                <input type="text" id="iPlataforma" name="plataforma" class="form-control" placeholder="Plataforma" >
             </div>
 
         </form>
       </div>
       <div class="modal-footer">
-        <button type="button" id="btnGuardar" class="btn btn-primary">Guardar</button>
+        <button type="submit" id="btnGuardar" class="btn btn-primary">Guardar</button>
         <button type="button" id="btnCerrar" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
       </div>
     </div>

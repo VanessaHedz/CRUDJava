@@ -45,8 +45,10 @@
 
         if(editar){
             inputs.prop('disabled', false);
+            $("#btnGuardar").attr('disabled', false);
         }else{
             inputs.prop('disabled', true);
+            $("#btnGuardar").attr('disabled', true);
         }
 
         $("#btnCerrar").on('click', function(){
@@ -54,6 +56,12 @@
         });
 
         $("#btnGuardar").on('click', function(){
+
+            formulario
+                .attr('action', window.location.pathname)
+                .attr('method', 'post');
+
+            console.log("Se enviará el formulario.");
             modal.modal("hide");
         });
 
@@ -61,7 +69,11 @@
     });
 
     modal.on('hide.bs.modal', function(){
-        console.log("BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB");
+        $("#iTitulo").val("");
+        $("#iFormato").val("");
+        $("#iGenero").val("");
+        $("#iYear").val("");
+        $("#iPlataforma").val("");
     });
 
 })(jQuery);
