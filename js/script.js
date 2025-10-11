@@ -57,9 +57,21 @@
 
         $("#btnGuardar").on('click', function(){
 
-            formulario
-                .attr('action', window.location.pathname)
-                .attr('method', 'post');
+            var data = JSON.stringify(formToJSON(formulario));
+            data.append("action", action);
+
+            console.log(data);
+
+            $.ajax({
+                url: window.location.pathname,
+                method : 'post',
+                data : data,
+                success: function(){
+                    console.log("¡Se editó!");
+                },
+                error: function(){}
+
+            });
 
             console.log("Se enviará el formulario.");
             modal.modal("hide");

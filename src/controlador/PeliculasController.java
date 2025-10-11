@@ -26,7 +26,8 @@ public class PeliculasController extends HttpServlet{
         rd.forward(request, response);
     }
 
-    public void doPost(HttpServletRequest request, HttpServletResponse response){
+    @Override
+    public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
 
         String id = request.getParameter("id");
         String action = request.getParameter("action");
