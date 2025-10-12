@@ -27,6 +27,7 @@ public class PeliculaDAO {
             statement.setInt(1, id);
             ResultSet rs = statement.executeQuery();
             while(rs.next()){
+                pelicula.setId(Integer.parseInt(rs.getString("id")));
                 pelicula.setTitulo(rs.getString("titulo"));
                 pelicula.setTipo(rs.getString("tipo"));
                 pelicula.setGenero(rs.getString("genero"));

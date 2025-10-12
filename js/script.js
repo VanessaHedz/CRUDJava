@@ -1,7 +1,7 @@
 (function($){
 
     var modal = $("#modal-formulario");
-    var formulario = $("#form-pelicula")
+    var formulario = $("#form-pelicula")[0],
         inputs = $("#form-pelicula input");
     var editar = false;
     var id, action;
@@ -16,7 +16,37 @@
             editar = action == 'edit' ? true : false;
             modal.modal("show");            
         }else{
-            console.log("se va a eliminar la peli con id: " + id);
+            Swal.fire({
+                icon: "warning",
+                title: "¿Seguro de eliminar la película?",
+                showCancelButton: true,
+                confirmButtonText: "Eliminar",
+                denyButtonText: "No eliminar"
+                }).then((result) => {
+                if (result.isConfirmed) {
+                    
+                    $.ajax({
+                        url: window.location.pathname,
+                        method: 'post',
+                        data: {
+                            id: id,
+                            action: action
+                        },
+                        success: function(){
+                            window.location.reload();
+                        },
+                        error:function(){}
+                    });
+
+                    
+                    //window.location.reload();
+
+
+
+                } else if (result.isDenied) {
+                    Swal.fire("No se eliminó la película", "", "info");
+                }
+            });
         }
 
     });
@@ -50,34 +80,43 @@
             inputs.prop('disabled', true);
             $("#btnGuardar").attr('disabled', true);
         }
-
         $("#btnCerrar").on('click', function(){
             modal.modal("hide");
         });
 
         $("#btnGuardar").on('click', function(){
-
-            var data = JSON.stringify(formToJSON(formulario));
-            data.append("action", action);
-
-            console.log(data);
-
+            var formData = new FormData(formulario);
+            var json = {};
+            formData.forEach((value, key) => {
+                json[key] = value;
+            });
+            json.id = id;
+            json.action = 'update';
             $.ajax({
                 url: window.location.pathname,
                 method : 'post',
-                data : data,
-                success: function(){
-                    console.log("¡Se editó!");
+                data : json,
+                success: function(r){
+                    if(r.success){   
+                        Swal.fire({
+                            icon: "success",
+                            title: "¡Se ha editado la película!",
+                            confirmButtonText: "Ok",
+                            }).then((result) => {
+                            /* Read more about isConfirmed, isDenied below */
+                            if (result.isConfirmed) {
+                                window.location.reload();                                
+                            } 
+                        });
+                    }else{
+                        alert("no se editó");
+                    }
                 },
                 error: function(){}
-
             });
-
             console.log("Se enviará el formulario.");
             modal.modal("hide");
         });
-
-
     });
 
     modal.on('hide.bs.modal', function(){
