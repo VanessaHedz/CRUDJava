@@ -31,9 +31,29 @@ public class PeliculasController extends HttpServlet{
     public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
 
         Integer id = Integer.parseInt(request.getParameter("id"));
+
+        System.out.println("ID: " + id);
+
         String action = request.getParameter("action");
 
         switch(action){
+            case "create": 
+
+                try {
+                    dao.create(obtenerDatos(request));
+                    
+                    response.setContentType("application/json");
+                    response.setCharacterEncoding("UTF-8");
+                    response.getWriter().write("{\"success\": " + true + "}");                    
+                } catch (Exception e) {
+                    e.printStackTrace();
+
+                    response.setContentType("application/json");
+                    response.setCharacterEncoding("UTF-8");
+                    response.getWriter().write("{\"success\": " + false + "}");
+                }
+                break;
+
             case "read": 
                 mostrarPelicula(response, id);
                 break;
@@ -44,12 +64,14 @@ public class PeliculasController extends HttpServlet{
             
             case "update": 
                 Pelicula updatePelicula = dao.readMovie(id);
+
+                Pelicula tempUpdate = obtenerDatos(request);
                 
-                updatePelicula.setAnio(Integer.parseInt(request.getParameter("anio")));
-                updatePelicula.setTipo(request.getParameter("formato"));
-                updatePelicula.setGenero(request.getParameter("genero"));
-                updatePelicula.setPlataforma(request.getParameter("plataforma"));
-                updatePelicula.setTitulo(request.getParameter("titulo"));
+                updatePelicula.setAnio(tempUpdate.getAnio());
+                updatePelicula.setTipo(tempUpdate.getTipo());
+                updatePelicula.setGenero(tempUpdate.getGenero());
+                updatePelicula.setPlataforma(tempUpdate.getPlataforma());
+                updatePelicula.setTitulo(tempUpdate.getTitulo());
 
                 try{
                     dao.update(updatePelicula);
@@ -97,6 +119,20 @@ public class PeliculasController extends HttpServlet{
         }catch(IOException e){
             e.printStackTrace();
         }
+    }
+
+    protected Pelicula obtenerDatos(HttpServletRequest request){
+        
+        //Parámetos del formulario
+        String titulo = request.getParameter("titulo");
+        String tipo = request.getParameter("formato");
+        String plataforma = request.getParameter("plataforma");
+        String genero = request.getParameter("genero");
+        Integer anio = Integer.parseInt(request.getParameter("anio"));
+
+        Pelicula peli = new Pelicula(titulo, tipo, genero, anio, plataforma);
+        
+        return peli;
     }
 
 }

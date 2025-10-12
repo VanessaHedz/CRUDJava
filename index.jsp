@@ -13,15 +13,17 @@
 </head>
 <body>
     <%
-        List<Pelicula> peliculas = (List<Pelicula>) request.getAttribute("peliculas");
-
-        System.out.println("Peliculas: " + peliculas);          
+        List<Pelicula> peliculas = (List<Pelicula>) request.getAttribute("peliculas");     
     %>
 
     <div style="margin-top:30px;" class="container">
     
         <div class="row">
             <h1>BIENVENIDO AL CRUD DE PELÍCULAS EN JAVA</h1>
+        </div>
+
+        <div style="margin-top:30px; margin-bottom:30px; margin-right:30px; justify-content: end;" class="row">
+            <button id="btnAdd" style="width:100px" class="btn btn-primary"><i class="fa-solid fa-plus"></i></button>
         </div>
 
         <div class="row">

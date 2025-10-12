@@ -51,7 +51,7 @@
         </form>
       </div>
       <div class="modal-footer">
-        <button type="submit" id="btnGuardar" class="btn btn-primary">Guardar</button>
+        <button type="button" id="btnGuardar" class="btn btn-primary">Guardar</button>
         <button type="button" id="btnCerrar" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
       </div>
     </div>
